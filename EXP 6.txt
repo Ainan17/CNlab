@@ -1,0 +1,57 @@
+import java.util.Scanner;
+
+public class lab6 {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+
+        System.out.print("Enter the number of vertices\n");
+        int n = in.nextInt();
+
+        int[][] adj = new int[n][n];
+        System.out.println("Enter the adjacency matrix");
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                adj[i][j] = in.nextInt();
+            }
+        }
+
+        System.out.print("Enter the source vertex\n");
+        int src = in.nextInt();
+
+        int[] dist = new int[n];
+        for (int i = 0; i < n; i++) {
+            dist[i] = 9999;
+        }
+        dist[src - 1] = 0;
+        
+        for (int k = 0; k < n - 1; k++) {
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    if (adj[i][j] != 0 && dist[i] + adj[i][j] < dist[j]) {
+                        dist[j] = dist[i] + adj[i][j];
+                    }
+                }
+            }
+        }
+
+        
+        boolean negativeCycle = false;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (adj[i][j] != 0 && dist[i] + adj[i][j] < dist[j]) {
+                    negativeCycle = true;
+                }
+            }
+        }
+
+        if (negativeCycle)
+            System.out.println("The Graph contains negative edge cycle");
+
+        
+        for (int i = 0; i < n; i++) {
+            System.out.println("distance of source" + src + " to " + (i + 1) + " is " + dist[i]);
+        }
+
+        in.close();
+    }
+}
